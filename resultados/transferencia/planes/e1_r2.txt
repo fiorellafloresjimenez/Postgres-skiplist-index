@@ -1,0 +1,19 @@
+GroupAggregate (actual rows=8.00 loops=1)
+  Group Key: p.id, p.fecha, c.nombre
+  Buffers: shared hit=105
+  ->  Sort (actual rows=32.00 loops=1)
+        Sort Key: p.id, p.fecha, c.nombre
+        Sort Method: quicksort  Memory: 26kB
+        Buffers: shared hit=105
+        ->  Nested Loop (actual rows=32.00 loops=1)
+              Buffers: shared hit=96
+              ->  Foreign Scan (actual rows=32.00 loops=1)
+                    Relations: ((pedidos_f1 p) INNER JOIN (clientes_f1 c)) INNER JOIN (detalle_pedido_f1 d)
+              ->  Index Scan using ix_e1_productos_id on productos pr (actual rows=1.00 loops=32)
+                    Index Cond: (id = d.producto_id)
+                    Index Searches: 32
+                    Buffers: shared hit=96
+Planning:
+  Buffers: shared hit=411
+Planning Time: 1.406 ms
+Execution Time: 641.786 ms

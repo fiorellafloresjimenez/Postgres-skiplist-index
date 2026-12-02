@@ -1,0 +1,13 @@
+estrategia,consulta,filas_foreign,nodos_foreign
+e1,r1,1,2
+e1,r2,32,1
+e1,r3,334,2
+e1,r4,0,2
+e1,x1,3334,2
+e1,x2,3334,2
+e2,r1,1,1
+e2,r2,20,2
+e2,r3,500,1
+e2,r4,1,2
+e2,x1,5000,1
+e2,x2,5000,1

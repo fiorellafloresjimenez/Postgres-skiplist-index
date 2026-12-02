@@ -1,0 +1,76 @@
+######## e1 (coordinador nodo A) ########
+Append
+  ->  Index Scan using ix_e1_pedidos_f0_id on pedidos_f0 pedidos_1
+        Index Cond: (id = 120001)
+  ->  Async Foreign Scan on pedidos_f1 pedidos_2
+  ->  Async Foreign Scan on pedidos_f2 pedidos_3
+GroupAggregate
+  Group Key: p.id, p.fecha, c.nombre
+  ->  Sort
+        Sort Key: p.id, p.fecha, c.nombre
+        ->  Nested Loop
+              ->  Foreign Scan
+                    Relations: ((pedidos_f2 p) INNER JOIN (clientes_f2 c)) INNER JOIN (detalle_pedido_f2 d)
+              ->  Index Scan using ix_e1_productos_id on productos pr
+                    Index Cond: (id = d.producto_id)
+Finalize Aggregate
+  ->  Append
+        ->  Partial Aggregate
+              ->  Index Only Scan using ix_e1_pedidos_f0_id on pedidos_f0 pedidos
+                    Index Cond: ((id >= 1000) AND (id <= 1499))
+        ->  Partial Aggregate
+              ->  Foreign Scan on pedidos_f1 pedidos_1
+        ->  Partial Aggregate
+              ->  Foreign Scan on pedidos_f2 pedidos_2
+Finalize Aggregate
+  ->  Append
+        ->  Partial Aggregate
+              ->  Bitmap Heap Scan on detalle_pedido_f0 detalle_pedido
+                    Recheck Cond: (producto_id = 77)
+                    ->  Bitmap Index Scan on ix_e1_detalle_pedido_f0_producto_id
+                          Index Cond: (producto_id = 77)
+        ->  Partial Aggregate
+              ->  Foreign Scan on detalle_pedido_f1 detalle_pedido_1
+        ->  Partial Aggregate
+              ->  Foreign Scan on detalle_pedido_f2 detalle_pedido_2
+######## e2 (coordinador nodo A) ########
+Foreign Scan on pedidos_n1 pedidos
+GroupAggregate
+  Group Key: p.id, p.fecha, c.nombre
+  ->  Sort
+        Sort Key: p.id, p.fecha, c.nombre
+        ->  Nested Loop
+              ->  Index Scan using ix_e2_clientes_id on clientes c
+                    Index Cond: (id = 3001)
+                    Filter: (region = 2)
+              ->  Nested Loop
+                    ->  Append
+                          ->  Nested Loop
+                                ->  Bitmap Heap Scan on pedidos_n0 p_1
+                                      Recheck Cond: (cliente_id = 3001)
+                                      Filter: (region = 2)
+                                      ->  Bitmap Index Scan on ix_e2_pedidos_n0_cliente_id
+                                            Index Cond: (cliente_id = 3001)
+                                ->  Index Scan using ix_e2_detalle_pedido_n0_pedido_id on detalle_pedido_n0 d_1
+                                      Index Cond: (pedido_id = p_1.id)
+                                      Filter: (region = 2)
+                          ->  Async Foreign Scan
+                                Relations: (pedidos_n1 p_2) INNER JOIN (detalle_pedido_n1 d_2)
+                          ->  Async Foreign Scan
+                                Relations: (pedidos_n2 p_3) INNER JOIN (detalle_pedido_n2 d_3)
+                    ->  Index Scan using ix_e2_productos_id on productos pr
+                          Index Cond: (id = d.producto_id)
+Aggregate
+  ->  Index Only Scan using ix_e2_pedidos_n0_id on pedidos_n0 pedidos
+        Index Cond: ((id >= 1000) AND (id <= 1499))
+Finalize Aggregate
+  ->  Append
+        ->  Partial Aggregate
+              ->  Bitmap Heap Scan on detalle_pedido_n0 detalle_pedido
+                    Recheck Cond: (producto_id = 77)
+                    ->  Bitmap Index Scan on ix_e2_detalle_pedido_n0_producto_id
+                          Index Cond: (producto_id = 77)
+        ->  Partial Aggregate
+              ->  Foreign Scan on detalle_pedido_n1 detalle_pedido_1
+        ->  Partial Aggregate
+              ->  Foreign Scan on detalle_pedido_n2 detalle_pedido_2

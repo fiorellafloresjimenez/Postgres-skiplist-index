@@ -1,0 +1,31 @@
+fecha: 2026-11-24T05:21:56Z
+docker_version: 29.9.3
+docker_cpus_memoria: 10 CPU, 8319438848 bytes
+host: Darwin 25.5.0 arm64
+version_pg_nodo_A: PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+version_pg_nodo_B: 18.7 (Debian 18.7-1.pgdg13+5)
+version_pg_nodo_C: 18.7 (Debian 18.7-1.pgdg13+5)
+extension_pg_skiplist: 1.1
+shared_buffers: 128MB
+work_mem: 4MB
+effective_cache_size: 4GB
+max_connections: 100
+max_parallel_workers_per_gather: 2
+synchronous_commit: on
+fsync: on
+wal_level: replica
+random_page_cost: 4
+jit: on
+limite_memoria_contenedor_A: 0 (0 = sin limite)
+cpus_contenedor_A: 0 (0 = sin limite)
+fdw_opciones_servidor_srv1: {host=172.28.0.12,port=5432,dbname=bd2,connect_timeout=2,use_remote_estimate=false,fetch_size=10000,async_capable=true}
+pgbench: pgbench (PostgreSQL) 18.7 (Debian 18.7-1.pgdg13+5)
+datos: NP=250000 pedidos, detalle=1000000, clientes=100000, productos=10000
+clientes_pgbench: 4 (-c 4 -j 2), duracion 20 s, repeticion 0 = calentamiento
+latencias_tc_netem_ms(por sentido): A-B 20, A-C 40, B-C 25
+tc_nodo_nodea: qdisc prio 1: root refcnt 11 bands 3 priomap 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2;qdisc netem 10: parent 1:1 limit 1000 delay 20ms seed 1832344734549024313;qdisc netem 20: parent 1:2 limit 1000 delay 40ms seed 12851130480081687357;
+tc_nodo_nodeb: qdisc prio 1: root refcnt 11 bands 3 priomap 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2;qdisc netem 10: parent 1:1 limit 1000 delay 20ms seed 6794464775709869623;qdisc netem 20: parent 1:2 limit 1000 delay 25ms seed 4683232889840527896;
+tc_nodo_nodec: qdisc prio 1: root refcnt 11 bands 3 priomap 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2;qdisc netem 10: parent 1:1 limit 1000 delay 40ms seed 15618105943556013450;qdisc netem 20: parent 1:2 limit 1000 delay 25ms seed 16246117355214307431;
+rtt_medido_A->B: 45.540 ms
+rtt_medido_A->C: 85.594 ms
+rtt_medido_B->C: 56.042 ms

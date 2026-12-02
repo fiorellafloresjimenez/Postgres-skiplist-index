@@ -1,0 +1,1 @@
+SELECT count(*) FROM pedidos WHERE id BETWEEN 100000 AND 104999;

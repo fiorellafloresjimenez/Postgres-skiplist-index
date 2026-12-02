@@ -1,0 +1,26 @@
+# Tres nodos PostgreSQL (A, B, C) en una red con IP fija.
+# Las latencias se aplican despues con ./latency.sh (tc netem).
+services:
+  nodea: &nodo
+    build: { context: .., dockerfile: dist/Dockerfile }
+    image: pg-skiplist-dist
+    container_name: nodea
+    hostname: nodea
+    environment: { POSTGRES_PASSWORD: pw, POSTGRES_DB: bd2 }
+    cap_add: [NET_ADMIN]
+    volumes: ["./:/dist"]
+    shm_size: 256mb
+    networks: { bdnet: { ipv4_address: 172.28.0.11 } }
+  nodeb:
+    <<: *nodo
+    container_name: nodeb
+    hostname: nodeb
+    networks: { bdnet: { ipv4_address: 172.28.0.12 } }
+  nodec:
+    <<: *nodo
+    container_name: nodec
+    hostname: nodec
+    networks: { bdnet: { ipv4_address: 172.28.0.13 } }
+networks:
+  bdnet:
+    ipam: { config: [ { subnet: 172.28.0.0/24 } ] }

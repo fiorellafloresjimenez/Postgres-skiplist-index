@@ -1,0 +1,22 @@
+Finalize Aggregate (actual rows=1.00 loops=1)
+  Buffers: shared hit=4
+  ->  Append (actual rows=3.00 loops=1)
+        Buffers: shared hit=4
+        ->  Partial Aggregate (actual rows=1.00 loops=1)
+              Buffers: shared hit=4
+              ->  Bitmap Heap Scan on detalle_pedido_f0 detalle_pedido (actual rows=1.00 loops=1)
+                    Recheck Cond: (producto_id = 42)
+                    Heap Blocks: exact=1
+                    Buffers: shared hit=4
+                    ->  Bitmap Index Scan on ix_e1_detalle_pedido_f0_producto_id (actual rows=1.00 loops=1)
+                          Index Cond: (producto_id = 42)
+                          Index Searches: 1
+                          Buffers: shared hit=3
+        ->  Partial Aggregate (actual rows=1.00 loops=1)
+              ->  Foreign Scan on detalle_pedido_f1 detalle_pedido_1 (actual rows=0.00 loops=1)
+        ->  Partial Aggregate (actual rows=1.00 loops=1)
+              ->  Foreign Scan on detalle_pedido_f2 detalle_pedido_2 (actual rows=0.00 loops=1)
+Planning:
+  Buffers: shared hit=205
+Planning Time: 0.864 ms
+Execution Time: 1872.351 ms

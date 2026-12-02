@@ -1,0 +1,69 @@
+pgbench (18.7 (Debian 18.7-1.pgdg13+5))
+pgbench: error: client 2 script 1 aborted in command 7 query 0: ERROR:  FATAL:  terminating connection due to administrator command
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+invalid socket
+CONTEXT:  remote SQL command: COMMIT TRANSACTION
+pgbench: error: client 3 script 3 aborted in command 1 query 0: ERROR:  FATAL:  terminating connection due to administrator command
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+invalid socket
+CONTEXT:  remote SQL command: COMMIT TRANSACTION
+WARNING:  no connection to the server
+pgbench: error: client 1 script 1 aborted in command 7 query 0: ERROR:  connection to server "srv0" cannot be used due to abort cleanup failure
+pgbench: error: Run was aborted; the above results are incomplete.
+transaction type: multiple scripts
+scaling factor: 1
+query mode: simple
+number of clients: 4
+number of threads: 2
+maximum number of tries: 1
+duration: 5 s
+number of transactions actually processed: 6
+number of failed transactions: 0 (0.000%)
+latency average = 26163.681 ms
+initial connection time = 13.135 ms
+tps = 0.152884 (without initial connection time)
+SQL script 1: /tmp/distsync/workload/fail/r1_pedido_id.sql
+ - weight: 25 (targets 25.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.025481)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 798.884 ms
+ - latency stddev = 0.000 ms
+SQL script 2: /tmp/distsync/workload/fail/r2_historial_cliente.sql
+ - weight: 20 (targets 20.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.025481)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 2000.741 ms
+ - latency stddev = 0.000 ms
+SQL script 3: /tmp/distsync/workload/fail/r3_rango_pedidos.sql
+ - weight: 10 (targets 10.0% of total)
+ - 2 transactions (33.3% of total)
+ - number of transactions actually processed: 2 (tps = 0.050961)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 18663.091 ms
+ - latency stddev = 18272.858 ms
+SQL script 4: /tmp/distsync/workload/fail/r4_ventas_producto.sql
+ - weight: 15 (targets 15.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.025481)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 1918.705 ms
+ - latency stddev = 0.000 ms
+SQL script 5: /tmp/distsync/workload/fail/w1_insert_pedido.sql
+ - weight: 20 (targets 20.0% of total)
+ - 0 transactions (0.0% of total)
+SQL script 6: /tmp/distsync/workload/fail/w2_update_estado.sql
+ - weight: 7 (targets 7.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.025481)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 877.519 ms
+ - latency stddev = 0.000 ms
+SQL script 7: /tmp/distsync/workload/fail/w3_update_precio.sql
+ - weight: 3 (targets 3.0% of total)
+ - 0 transactions (0.0% of total)

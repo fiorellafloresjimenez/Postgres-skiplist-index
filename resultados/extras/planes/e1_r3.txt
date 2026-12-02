@@ -1,0 +1,18 @@
+Finalize Aggregate (actual rows=1.00 loops=1)
+  Buffers: shared hit=7
+  ->  Append (actual rows=3.00 loops=1)
+        Buffers: shared hit=7
+        ->  Partial Aggregate (actual rows=1.00 loops=1)
+              Buffers: shared hit=7
+              ->  Index Scan using ix_e1_pedidos_f0_id on pedidos_f0 pedidos (actual rows=166.00 loops=1)
+                    Index Cond: ((id >= 100000) AND (id <= 100499))
+                    Index Searches: 1
+                    Buffers: shared hit=7
+        ->  Partial Aggregate (actual rows=1.00 loops=1)
+              ->  Foreign Scan on pedidos_f1 pedidos_1 (actual rows=167.00 loops=1)
+        ->  Partial Aggregate (actual rows=1.00 loops=1)
+              ->  Foreign Scan on pedidos_f2 pedidos_2 (actual rows=167.00 loops=1)
+Planning:
+  Buffers: shared hit=244
+Planning Time: 0.946 ms
+Execution Time: 1862.565 ms

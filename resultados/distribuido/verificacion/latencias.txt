@@ -1,0 +1,3 @@
+nodea -> nodeb: RTT medio 45.393 ms
+nodea -> nodec: RTT medio 85.633 ms
+nodeb -> nodec: RTT medio 55.318 ms

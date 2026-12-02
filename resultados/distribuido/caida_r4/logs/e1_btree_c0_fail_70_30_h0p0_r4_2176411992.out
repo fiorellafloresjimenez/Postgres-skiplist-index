@@ -1,0 +1,17 @@
+pgbench (18.7 (Debian 18.7-1.pgdg13+5))
+WARNING:  no connection to the server
+WARNING:  no connection to the server
+WARNING:  no connection to the server
+pgbench: error: client 2 script 0 aborted in command 8 query 0: ERROR:  connection to server "srv2" cannot be used due to abort cleanup failure
+pgbench: error: client 3 script 3 aborted in command 1 query 0: ERROR:  connection to server "srv2" cannot be used due to abort cleanup failure
+pgbench: error: client 0 script 5 aborted in command 8 query 0: ERROR:  connection to server "srv2" cannot be used due to abort cleanup failure
+pgbench: error: client 1 script 0 aborted in command 8 query 0: ERROR:  connection to server "srv2" cannot be used due to abort cleanup failure
+pgbench: error: Run was aborted; the above results are incomplete.
+transaction type: multiple scripts
+scaling factor: 1
+query mode: simple
+number of clients: 4
+number of threads: 2
+maximum number of tries: 1
+duration: 5 s
+number of transactions actually processed: 0

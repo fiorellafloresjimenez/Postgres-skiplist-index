@@ -1,0 +1,7 @@
+r1_pedido_id.sql@25
+r2_historial_cliente.sql@20
+r3_rango_pedidos.sql@10
+r4_ventas_producto.sql@15
+w1_insert_pedido.sql@20
+w2_update_estado.sql@7
+w3_update_precio.sql@3

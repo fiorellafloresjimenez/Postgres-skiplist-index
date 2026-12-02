@@ -1,0 +1,10 @@
+Skip List inicializada con exito
+500000
+count=N,t
+invariantes,t
+W1 todas,t
+W2 ninguna,t
+W1z todas,t
+W4 = B-tree,t
+W4 filas = B-tree,t
+vs B-tree,t

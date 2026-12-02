@@ -1,0 +1,46 @@
+GroupAggregate (actual rows=8.00 loops=1)
+  Group Key: p.id, p.fecha, c.nombre
+  Buffers: shared hit=134
+  ->  Sort (actual rows=32.00 loops=1)
+        Sort Key: p.id, p.fecha, c.nombre
+        Sort Method: quicksort  Memory: 26kB
+        Buffers: shared hit=134
+        ->  Nested Loop (actual rows=32.00 loops=1)
+              Buffers: shared hit=125
+              ->  Index Scan using ix_e2_clientes_id on clientes c (actual rows=1.00 loops=1)
+                    Index Cond: (id = 1501)
+                    Filter: (region = 1)
+                    Index Searches: 1
+                    Buffers: shared hit=3
+              ->  Nested Loop (actual rows=32.00 loops=1)
+                    Buffers: shared hit=122
+                    ->  Append (actual rows=32.00 loops=1)
+                          Buffers: shared hit=26
+                          ->  Nested Loop (actual rows=12.00 loops=1)
+                                Buffers: shared hit=26
+                                ->  Bitmap Heap Scan on pedidos_n0 p_1 (actual rows=3.00 loops=1)
+                                      Recheck Cond: (cliente_id = 1501)
+                                      Filter: (region = 1)
+                                      Heap Blocks: exact=3
+                                      Buffers: shared hit=5
+                                      ->  Bitmap Index Scan on ix_e2_pedidos_n0_cliente_id (actual rows=3.00 loops=1)
+                                            Index Cond: (cliente_id = 1501)
+                                            Index Searches: 1
+                                            Buffers: shared hit=2
+                                ->  Index Scan using ix_e2_detalle_pedido_n0_pedido_id on detalle_pedido_n0 d_1 (actual rows=4.00 loops=3)
+                                      Index Cond: (pedido_id = p_1.id)
+                                      Filter: (region = 1)
+                                      Index Searches: 3
+                                      Buffers: shared hit=21
+                          ->  Async Foreign Scan (actual rows=8.00 loops=1)
+                                Relations: (pedidos_n1 p_2) INNER JOIN (detalle_pedido_n1 d_2)
+                          ->  Async Foreign Scan (actual rows=12.00 loops=1)
+                                Relations: (pedidos_n2 p_3) INNER JOIN (detalle_pedido_n2 d_3)
+                    ->  Index Scan using ix_e2_productos_id on productos pr (actual rows=1.00 loops=32)
+                          Index Cond: (id = d.producto_id)
+                          Index Searches: 32
+                          Buffers: shared hit=96
+Planning:
+  Buffers: shared hit=584
+Planning Time: 1.752 ms
+Execution Time: 1833.873 ms

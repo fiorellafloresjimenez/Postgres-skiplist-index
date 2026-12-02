@@ -1,0 +1,6 @@
+Aggregate (actual rows=1.00 loops=1)
+  ->  Foreign Scan on pedidos_n1 pedidos (actual rows=500.00 loops=1)
+Planning:
+  Buffers: shared hit=155
+Planning Time: 0.789 ms
+Execution Time: 641.765 ms

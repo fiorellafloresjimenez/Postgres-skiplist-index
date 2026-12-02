@@ -1,0 +1,58 @@
+pgbench (18.7 (Debian 18.7-1.pgdg13+5))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: simple
+number of clients: 4
+number of threads: 2
+maximum number of tries: 1
+duration: 5 s
+number of transactions actually processed: 35
+number of failed transactions: 0 (0.000%)
+latency average = 633.862 ms
+initial connection time = 9.596 ms
+tps = 6.310522 (without initial connection time)
+SQL script 1: /tmp/distsync/workload/fail/r1_pedido_id.sql
+ - weight: 25 (targets 25.0% of total)
+ - 6 transactions (17.1% of total)
+ - number of transactions actually processed: 6 (tps = 1.081804)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 861.103 ms
+ - latency stddev = 448.544 ms
+SQL script 2: /tmp/distsync/workload/fail/r2_historial_cliente.sql
+ - weight: 20 (targets 20.0% of total)
+ - 6 transactions (17.1% of total)
+ - number of transactions actually processed: 6 (tps = 1.081804)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 175.466 ms
+ - latency stddev = 173.417 ms
+SQL script 3: /tmp/distsync/workload/fail/r3_rango_pedidos.sql
+ - weight: 10 (targets 10.0% of total)
+ - 3 transactions (8.6% of total)
+ - number of transactions actually processed: 3 (tps = 0.540902)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 1090.018 ms
+ - latency stddev = 574.088 ms
+SQL script 4: /tmp/distsync/workload/fail/r4_ventas_producto.sql
+ - weight: 15 (targets 15.0% of total)
+ - 8 transactions (22.9% of total)
+ - number of transactions actually processed: 8 (tps = 1.442405)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 854.258 ms
+ - latency stddev = 397.608 ms
+SQL script 5: /tmp/distsync/workload/fail/w1_insert_pedido.sql
+ - weight: 20 (targets 20.0% of total)
+ - 9 transactions (25.7% of total)
+ - number of transactions actually processed: 9 (tps = 1.622706)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 275.229 ms
+ - latency stddev = 307.240 ms
+SQL script 6: /tmp/distsync/workload/fail/w2_update_estado.sql
+ - weight: 7 (targets 7.0% of total)
+ - 3 transactions (8.6% of total)
+ - number of transactions actually processed: 3 (tps = 0.540902)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 890.568 ms
+ - latency stddev = 563.532 ms
+SQL script 7: /tmp/distsync/workload/fail/w3_update_precio.sql
+ - weight: 3 (targets 3.0% of total)
+ - 0 transactions (0.0% of total)

@@ -1,0 +1,12 @@
+Append (actual rows=1.00 loops=1)
+  Buffers: shared hit=5
+  ->  Index Scan using ix_e1_pedidos_f0_id on pedidos_f0 pedidos_1 (actual rows=0.00 loops=1)
+        Index Cond: (id = 100001)
+        Index Searches: 1
+        Buffers: shared hit=5
+  ->  Async Foreign Scan on pedidos_f1 pedidos_2 (actual rows=0.00 loops=1)
+  ->  Async Foreign Scan on pedidos_f2 pedidos_3 (actual rows=1.00 loops=1)
+Planning:
+  Buffers: shared hit=221
+Planning Time: 1.499 ms
+Execution Time: 1823.010 ms

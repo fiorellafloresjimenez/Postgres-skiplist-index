@@ -1,0 +1,16 @@
+variant,workload,rep,ms,ops
+noidx,W1z,1,43487.024,1000
+noidx,W1z,2,42247.841,1000
+noidx,W1z,3,42241.037,1000
+noidx,W1z,4,42177.706,1000
+noidx,W1z,5,42140.029,1000
+btree,W1z,1,11.063,10000
+btree,W1z,2,10.787,10000
+btree,W1z,3,10.903,10000
+btree,W1z,4,10.902,10000
+btree,W1z,5,10.857,10000
+skiplist,W1z,1,8.486,10000
+skiplist,W1z,2,8.220,10000
+skiplist,W1z,3,8.177,10000
+skiplist,W1z,4,8.218,10000
+skiplist,W1z,5,8.139,10000

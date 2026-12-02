@@ -1,0 +1,1 @@
+SELECT p.id, p.fecha, c.nombre, sum(d.cantidad * pr.precio) AS total FROM pedidos p JOIN clientes c ON c.id = p.cliente_id AND c.region = p.region JOIN detalle_pedido d ON d.pedido_id = p.id AND d.region = p.region JOIN productos pr ON pr.id = d.producto_id WHERE p.cliente_id = 1501 AND p.region = 1 GROUP BY p.id, p.fecha, c.nombre;

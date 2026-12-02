@@ -1,0 +1,17 @@
+variant,metric,rep,value
+btree,build_ms,0,71.756
+btree,build_ms,1,75.516
+btree,build_ms,2,68.405
+btree,build_ms,3,69.417
+btree,build_ms,4,69.982
+btree,build_ms,5,77.051
+btree,vacuum_ms,0,24.781
+btree,index_bytes,0,11255808
+table,heap_bytes,0,18350080
+skiplist,build_ms,0,68.690
+skiplist,build_ms,1,68.147
+skiplist,build_ms,2,68.173
+skiplist,build_ms,3,68.092
+skiplist,build_ms,4,68.373
+skiplist,build_ms,5,68.344
+skiplist,index_bytes,0,25165824

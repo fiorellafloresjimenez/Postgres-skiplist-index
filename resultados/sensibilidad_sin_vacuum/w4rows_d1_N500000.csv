@@ -1,0 +1,11 @@
+variant,workload,rep,ms,ops
+btree,W4,1,127.842,1000
+skiplist,W4,1,79.241,1000
+btree,W4,2,123.959,1000
+skiplist,W4,2,79.398,1000
+btree,W4,3,125.209,1000
+skiplist,W4,3,78.976,1000
+btree,W4,4,124.503,1000
+skiplist,W4,4,78.946,1000
+btree,W4,5,123.458,1000
+skiplist,W4,5,78.819,1000

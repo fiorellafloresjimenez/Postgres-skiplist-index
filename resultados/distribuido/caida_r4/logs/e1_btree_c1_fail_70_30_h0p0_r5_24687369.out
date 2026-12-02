@@ -1,0 +1,54 @@
+pgbench (18.7 (Debian 18.7-1.pgdg13+5))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: simple
+number of clients: 4
+number of threads: 2
+maximum number of tries: 1
+duration: 5 s
+number of transactions actually processed: 6
+number of failed transactions: 0 (0.000%)
+latency average = 25004.351 ms
+initial connection time = 13.488 ms
+tps = 0.159972 (without initial connection time)
+SQL script 1: /tmp/distsync/workload/fail/r1_pedido_id.sql
+ - weight: 25 (targets 25.0% of total)
+ - 0 transactions (0.0% of total)
+SQL script 2: /tmp/distsync/workload/fail/r2_historial_cliente.sql
+ - weight: 20 (targets 20.0% of total)
+ - 2 transactions (33.3% of total)
+ - number of transactions actually processed: 2 (tps = 0.053324)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 528.443 ms
+ - latency stddev = 526.458 ms
+SQL script 3: /tmp/distsync/workload/fail/r3_rango_pedidos.sql
+ - weight: 10 (targets 10.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.026662)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 37506.183 ms
+ - latency stddev = 0.000 ms
+SQL script 4: /tmp/distsync/workload/fail/r4_ventas_producto.sql
+ - weight: 15 (targets 15.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.026662)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 21006.785 ms
+ - latency stddev = 0.000 ms
+SQL script 5: /tmp/distsync/workload/fail/w1_insert_pedido.sql
+ - weight: 20 (targets 20.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.026662)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 36756.603 ms
+ - latency stddev = 0.000 ms
+SQL script 6: /tmp/distsync/workload/fail/w2_update_estado.sql
+ - weight: 7 (targets 7.0% of total)
+ - 0 transactions (0.0% of total)
+SQL script 7: /tmp/distsync/workload/fail/w3_update_precio.sql
+ - weight: 3 (targets 3.0% of total)
+ - 1 transactions (16.7% of total)
+ - number of transactions actually processed: 1 (tps = 0.026662)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 37325.432 ms
+ - latency stddev = 0.000 ms
